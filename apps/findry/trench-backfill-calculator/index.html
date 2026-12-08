@@ -84,26 +84,9 @@
     <a class="backlink" href="/apps/findry/">Back to Findry</a>
   </div>
 
-  <section class="app-hero shell">
-    <div class="app-hero-grid app-hero-grid--single">
-      <div class="rise">
-        <picture class="app-icon app-icon--lg"><source srcset="/assets/img/findry-icon.webp" type="image/webp"><img src="/assets/img/findry-icon.png" width="84" height="84" alt="Findry app icon"></picture>
-        <p class="eyebrow">Free Findry calculator</p>
-        <h1>Trench Backfill Calculator</h1>
-        <p class="tagline">Estimate backfill, tons, and truck trips for a trench.</p>
-        <p class="lead">Use this free trench backfill calculator to estimate how much gravel,
-          sand, fill dirt, or other material you need to backfill a utility trench. Enter the
-          trench length, width, and depth in feet or metres, and add the pipe diameter if a pipe
-          goes in the trench. The calculator subtracts the pipe volume and shows the backfill in
-          cubic yards and cubic metres, the estimated weight in US short tons or metric tonnes,
-          and how many truck trips it may take. It runs in your browser, so there is nothing to
-          download.</p>
-      </div>
-    </div>
-  </section>
-
-    <section id="trench-calc" class="section" aria-labelledby="trench-calc-heading">
+  <section id="trench-calc" class="section section--flush-top" aria-labelledby="trench-calc-heading">
     <style>
+      #trench-calc .material-calc-intro { margin-bottom: var(--s-4); }
       #trench-calc .material-calc-card {
         background: var(--ivory-lift);
         border: 1px solid var(--border);
@@ -271,10 +254,9 @@
       #trench-calc .material-calc-status:empty { display: none; }
     </style>
     <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">On this page</p>
-        <h2 id="trench-calc-heading">Estimate trench backfill here</h2>
-        <p class="lead">Enter the trench size, an optional pipe diameter, a material, and your truck capacity. The default is Gravel, Imperial units, and a 10 yd³ truck. Material weights are the same ones the Findry Material Calculator uses. Trips are based on volume only, and this calculator does not add a waste, swell, or compaction allowance.</p>
+      <div class="section-head material-calc-intro">
+        <h1 id="trench-calc-heading">Trench Backfill Calculator</h1>
+        <p class="lead">Estimate backfill, weight, and truck trips for your trench. Free, no signup required.</p>
       </div>
       <noscript>
         <p class="note">This on-page calculator needs JavaScript. The formula and example below still work by hand.</p>
@@ -420,6 +402,24 @@
     </div>
     <script src="/assets/js/material-calculator.js" defer></script>
     <script src="/assets/js/trench-backfill-calculator.js" defer></script>
+  </section>
+
+  <section class="app-hero shell">
+    <div class="app-hero-grid app-hero-grid--single">
+      <div class="rise">
+        <picture class="app-icon app-icon--lg"><source srcset="/assets/img/findry-icon.webp" type="image/webp"><img src="/assets/img/findry-icon.png" width="84" height="84" alt="Findry app icon"></picture>
+        <p class="eyebrow">Free Findry calculator</p>
+        <h2>About the Findry Trench Backfill Calculator</h2>
+        <p class="tagline">Estimate backfill, tons, and truck trips for a trench.</p>
+        <p class="lead">Use this free trench backfill calculator to estimate how much gravel,
+          sand, fill dirt, or other material you need to backfill a utility trench. Enter the
+          trench length, width, and depth in feet or metres, and add the pipe diameter if a pipe
+          goes in the trench. The calculator subtracts the pipe volume and shows the backfill in
+          cubic yards and cubic metres, the estimated weight in US short tons or metric tonnes,
+          and how many truck trips it may take. It runs in your browser, so there is nothing to
+          download.</p>
+      </div>
+    </div>
   </section>
 
 

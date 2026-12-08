@@ -651,9 +651,11 @@ def build_app_page(a):
     up = '../' * path.count('/')
 
     if a['status'] == 'available':
+        calculator_action = ('          <a class="btn btn--quiet" href="#free-calculators">Try the free calculators</a>\n'
+                             if a['slug'] == 'findry' else '')
         actions = f'''<div class="btn-row btn-row--stores">
           {store_buttons(a)}
-          <a class="btn btn--quiet" href="{mailto(a['name'] + ' Support')}">Get {e(a['name'])} Support</a>
+{calculator_action}          <a class="btn btn--quiet" href="{mailto(a['name'] + ' Support')}">Get {e(a['name'])} Support</a>
         </div>'''
     else:
         actions = f'''<p class="note"><strong>{e(a['name'])} is not released yet.</strong>
@@ -692,7 +694,7 @@ def build_app_page(a):
         calc_links_block = '''  <section class="section section--flush-top" aria-labelledby="free-calculators">
     <div class="shell">
       <div class="section-head">
-        <h2 id="free-calculators">Free Findry calculators</h2>
+        <h2 id="free-calculators" class="findry-calculator-anchor" tabindex="-1">Free Findry calculators</h2>
         <p class="lead">Use them free in your browser. No app download required.</p>
       </div>
       <div class="card-grid card-grid--three">
@@ -937,8 +939,9 @@ def material_calculator_widget(up, store_html):
         for n in (5, 6, 8, 10, 12, 14, 16, 18, 20)
     )
     return (
-        '  <section id="material-calc" class="section" aria-labelledby="material-calc-heading">\n'
+        '  <section id="material-calc" class="section section--flush-top" aria-labelledby="material-calc-heading">\n'
         '    <style>\n'
+        '      #material-calc .material-calc-intro { margin-bottom: var(--s-4); }\n'
         '      #material-calc .material-calc-card {\n'
         '        background: var(--ivory-lift);\n'
         '        border: 1px solid var(--border);\n'
@@ -1106,10 +1109,9 @@ def material_calculator_widget(up, store_html):
         '      #material-calc .material-calc-status:empty { display: none; }\n'
         '    </style>\n'
         '    <div class="shell">\n'
-        '      <div class="section-head">\n'
-        '        <p class="eyebrow">On this page</p>\n'
-        '        <h2 id="material-calc-heading">Estimate material volume here</h2>\n'
-        '        <p class="lead">Use the same measurements, densities, and trip math as the Findry app. The default is Gravel, Imperial units, and a 10 yd³ truck. Trips are based on volume only, and this calculator does not add a waste or compaction allowance.</p>\n'
+        '      <div class="section-head material-calc-intro">\n'
+        '        <h1 id="material-calc-heading">Construction Material Estimator for Gravel, Sand, Topsoil, and More</h1>\n'
+        '        <p class="lead">Estimate volume, weight, and truck trips from your measurements. Free, no signup required.</p>\n'
         '      </div>\n'
         '      <noscript>\n'
         '        <p class="note">This on-page calculator needs JavaScript. The formula and examples below still work, and you can get the same tool in the Findry app.</p>\n'
@@ -1303,12 +1305,14 @@ def build_findry_material_calculator():
     <a class="backlink" href="/apps/findry/">Back to Findry</a>
   </div>
 
+  {widget}
+
   <section class="app-hero shell">
     <div class="app-hero-grid">
       <div class="rise">
         {icon_markup(a, up=up, large=True)}
         <p class="eyebrow">Findry field tools</p>
-        <h1>Material Calculator for Gravel, Sand, Topsoil, and More</h1>
+        <h2>About the Findry Material Calculator</h2>
         <p class="tagline">Estimate material quantities from jobsite measurements.</p>
         <p class="lead">Findry’s Material Calculator helps contractors and field crews estimate
           material volume, weight, and volume-based truck trips from jobsite measurements. Enter
@@ -1321,17 +1325,12 @@ def build_findry_material_calculator():
           not add a waste or compaction allowance. The Material Calculator is part of the Findry
           app for iPhone and Android, and it is free for all users. You can also run the same
           estimate in the calculator on this page.</p>
-        <div class="btn-row btn-row--stores">
-          {store_buttons(a)}
-        </div>
       </div>
       <div class="rise rise-2">
         {gallery}
       </div>
     </div>
   </section>
-
-  {widget}
 
   <section class="section section--tinted" aria-labelledby="material-features">
     <div class="shell">
@@ -1622,18 +1621,14 @@ def truck_load_calculator_widget(up, store_html):
     copy and store links remain usable if JavaScript is off.
     """
     script_src = f'{up}assets/js/truck-load-calculator.js'
-    # Decorative loading animation (self-hosted Lottie player; see assets/js/lottie-anim.js).
-    anim_script_src = f'{up}assets/js/lottie-anim.js'
-    anim_player_src = f'{up}assets/js/lottie_light.min.js'
-    anim_json_src = f'{up}assets/animations/truck-load.json'
-    anim_still_src = f'{up}assets/img/findry/truck-load-animation-still.svg'
     yard_options = '\n'.join(
         f'              <option value="{n}"{" selected" if n == 10 else ""}>{n} yd³</option>'
         for n in (5, 6, 8, 10, 12, 14, 16, 18, 20)
     )
     return (
-        '  <section id="truck-calc" class="section" aria-labelledby="truck-calc-heading">\n'
+        '  <section id="truck-calc" class="section section--flush-top" aria-labelledby="truck-calc-heading">\n'
         '    <style>\n'
+        '      #truck-calc .truck-calc-intro { margin-bottom: var(--s-4); }\n'
         '      #truck-calc .truck-calc-card {\n'
         '        background: var(--ivory-lift);\n'
         '        border: 1px solid var(--border);\n'
@@ -1752,34 +1747,11 @@ def truck_load_calculator_widget(up, store_html):
         '        margin-bottom: var(--s-3);\n'
         '      }\n'
         '      #truck-calc .truck-calc-status:empty { display: none; }\n'
-        '      #truck-calc .truck-anim {\n'
-        '        position: relative;\n'
-        '        max-width: 36rem;\n'
-        '        aspect-ratio: 680 / 300;\n'
-        '        margin-top: calc(var(--s-3) - var(--s-7));\n'
-        '        margin-bottom: var(--s-4);\n'
-        '      }\n'
-        '      #truck-calc .truck-anim img,\n'
-        '      #truck-calc .truck-anim-stage {\n'
-        '        position: absolute;\n'
-        '        inset: 0;\n'
-        '        width: 100%;\n'
-        '        max-width: 100%;\n'
-        '        height: 100%;\n'
-        '      }\n'
-        '      #truck-calc .truck-anim-stage { visibility: hidden; }\n'
-        '      #truck-calc .truck-anim.is-playing .truck-anim-stage { visibility: visible; }\n'
-        '      #truck-calc .truck-anim.is-playing img { visibility: hidden; }\n'
         '    </style>\n'
         '    <div class="shell">\n'
-        '      <div class="section-head">\n'
-        '        <p class="eyebrow">On this page</p>\n'
-        '        <h2 id="truck-calc-heading">Estimate truck trips here</h2>\n'
-        '        <p class="lead">Use the same quantity ÷ capacity math as the Findry app. Quantity and capacity stay in one unit — this calculator does not convert volume to weight, or weight to volume.</p>\n'
-        '      </div>\n'
-        f'      <div class="truck-anim" data-lottie-anim data-player="{anim_player_src}" data-src="{anim_json_src}" aria-hidden="true">\n'
-        f'        <img src="{anim_still_src}" alt="" width="680" height="300" decoding="async">\n'
-        '        <div class="truck-anim-stage" data-lottie-stage></div>\n'
+        '      <div class="section-head truck-calc-intro">\n'
+        '        <h1 id="truck-calc-heading">Truck Load Calculator for Gravel, Dirt, and Jobsite Hauling</h1>\n'
+        '        <p class="lead">Estimate trips from material quantity and truck capacity. Free, no signup required.</p>\n'
         '      </div>\n'
         '      <noscript>\n'
         '        <p class="note">This on-page calculator needs JavaScript. The formula and examples below still work, and you can get the same tool in the Findry app.</p>\n'
@@ -1863,7 +1835,6 @@ def truck_load_calculator_widget(up, store_html):
         '      </div>\n'
         '    </div>\n'
         f'    <script src="{script_src}" defer></script>\n'
-        f'    <script src="{anim_script_src}" defer></script>\n'
         '  </section>\n'
     )
 
@@ -1875,12 +1846,6 @@ def build_findry_truck_load_calculator():
     title = 'Truck Load Calculator: Cubic Yards & Trips | Findry'
     description = ('Estimate dump truck trips from a volume or weight quantity and matching truck capacity. '
                    'Volume in yd³ or m³; weight in US short tons or metric tonnes. Free Findry app for iPhone and Android.')
-    gallery = shot_gallery('Truck Load Calculator screenshots', [
-        ('assets/img/findry/findry-truck-load-input.webp',
-         'Truck Load Calculator screen for entering a material quantity and truck capacity.'),
-        ('assets/img/findry/findry-truck-load-results.webp',
-         'Truck Load Calculator estimate showing the trips for the quantity and truck capacity entered.'),
-    ], up)
     # Visible FAQ and FAQPage JSON-LD are built from the same strings.
     faqs = [
         ('How do I calculate how many truck loads I need?',
@@ -1938,32 +1903,6 @@ def build_findry_truck_load_calculator():
   <div class="shell" style="padding-top:var(--s-2)">
     <a class="backlink" href="/apps/findry/">Back to Findry</a>
   </div>
-
-  <section class="app-hero shell">
-    <div class="app-hero-grid">
-      <div class="rise">
-        {icon_markup(a, up=up, large=True)}
-        <p class="eyebrow">Findry field tools</p>
-        <h1>Truck Load Calculator for Gravel, Dirt, and Jobsite Hauling</h1>
-        <p class="tagline">Estimate truck trips from quantity and truck capacity.</p>
-        <p class="lead">Findry’s Truck Load Calculator helps contractors and field crews
-          estimate how many truck trips a material quantity may take. Enter the quantity,
-          choose Volume or Weight, and pick a unit. For volume, use cubic yards or cubic metres.
-          For weight, use US short tons or metric tonnes. Quantity and capacity use the same
-          unit — the calculator does not convert volume to weight, or weight to volume. When you
-          work in cubic yards, the default truck capacity is 10 yd³, or you can choose another
-          preset or a custom size. Findry then shows the load equivalent and the estimated number
-          of trips. The Truck Load Calculator is part of the Findry app for iPhone and Android,
-          and it is free for all users. You can also run the same estimate in the calculator on this page.</p>
-        <div class="btn-row btn-row--stores">
-          {store_buttons(a)}
-        </div>
-      </div>
-      <div class="rise rise-2">
-        {gallery}
-      </div>
-    </div>
-  </section>
 
   {widget}
 
@@ -2266,10 +2205,8 @@ def build_findry_underground_utility_records():
     a = APP['findry']
     path = 'apps/findry/underground-utility-records/index.html'
     up = '../' * path.count('/')
-    title = 'Utility Locating Software for Field Records | Findry'
-    description = ('Utility locating software for records, not detection. Save depths, '
-                   'photos, reference points, and notes by project. '
-                   'Free Findry app for iPhone and Android.')
+    title = 'Underground Utility Documentation Software | Findry'
+    description = 'Document buried utilities with project-based photos, depths, measurements, reference points, and field notes. Free Findry app for iPhone and Android.'
     gallery = shot_gallery('Underground utility record screenshot', [
         ('assets/img/findry/findry-underground-documentation.webp',
          'A Findry record for a buried storm-drain cleanout, with depth, length, reference points, and photos.'),
@@ -2350,7 +2287,7 @@ def build_findry_underground_utility_records():
       <div class="rise">
         {icon_markup(a, up=up, large=True)}
         <p class="eyebrow">Findry field records</p>
-        <h1>Utility Locating Software for Field Records</h1>
+        <h1>Underground Utility Documentation Software</h1>
         <p class="tagline">Document the work now so the details are easier to find later.</p>
         <p class="lead">Findry is an iPhone and Android app that helps contractors, excavators, plumbers, and utility crews document buried pipes and underground utility installations. If you are looking for utility locating software, use Findry to save depths, measurements, pipe sizes, materials, reference points, warnings, photos, and field notes in one record, organized by project, so the details are easy to find when you or your crew come back to the site.</p>
         <div class="btn-row btn-row--stores">
@@ -2647,12 +2584,11 @@ def trench_backfill_calculator_widget(up, store_html):
             + dim_field('pipe', 'Pipe diameter (optional)', 'in', 'e.g. 6',
                         'Leave blank for no pipe. The pipe volume is subtracted from the trench.'))
 
-    return f'''  <section id="trench-calc" class="section" aria-labelledby="trench-calc-heading">
+    return f'''  <section id="trench-calc" class="section section--flush-top" aria-labelledby="trench-calc-heading">
 {css}    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">On this page</p>
-        <h2 id="trench-calc-heading">Estimate trench backfill here</h2>
-        <p class="lead">Enter the trench size, an optional pipe diameter, a material, and your truck capacity. The default is Gravel, Imperial units, and a 10 yd³ truck. Material weights are the same ones the Findry Material Calculator uses. Trips are based on volume only, and this calculator does not add a waste, swell, or compaction allowance.</p>
+      <div class="section-head material-calc-intro">
+        <h1 id="trench-calc-heading">Trench Backfill Calculator</h1>
+        <p class="lead">Estimate backfill, weight, and truck trips for your trench. Free, no signup required.</p>
       </div>
       <noscript>
         <p class="note">This on-page calculator needs JavaScript. The formula and example below still work by hand.</p>
@@ -2829,12 +2765,14 @@ def build_findry_trench_backfill_calculator():
     <a class="backlink" href="/apps/findry/">Back to Findry</a>
   </div>
 
+  {widget}
+
   <section class="app-hero shell">
     <div class="app-hero-grid app-hero-grid--single">
       <div class="rise">
         {icon_markup(a, up=up, large=True)}
         <p class="eyebrow">Free Findry calculator</p>
-        <h1>Trench Backfill Calculator</h1>
+        <h2>About the Findry Trench Backfill Calculator</h2>
         <p class="tagline">Estimate backfill, tons, and truck trips for a trench.</p>
         <p class="lead">Use this free trench backfill calculator to estimate how much gravel,
           sand, fill dirt, or other material you need to backfill a utility trench. Enter the
@@ -2846,8 +2784,6 @@ def build_findry_trench_backfill_calculator():
       </div>
     </div>
   </section>
-
-  {widget}
 
   <section class="section section--tinted" aria-labelledby="trench-formula">
     <div class="shell">
