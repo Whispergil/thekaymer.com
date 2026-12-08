@@ -211,6 +211,7 @@ h4 { font-size: 1.02rem; }
 .section { padding-block: var(--s-section); }
 .section--tinted { background: var(--cream); border-block: 1px solid var(--border); }
 .section--flush-top { padding-top: 0; }
+.findry-calculator-anchor { scroll-margin-block-start: 5.5rem; }
 
 .section-head { max-width: 58ch; margin-bottom: var(--s-7); }
 .section-head .eyebrow + h2 { margin-top: var(--s-2); }
