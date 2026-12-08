@@ -939,8 +939,9 @@ def material_calculator_widget(up, store_html):
         for n in (5, 6, 8, 10, 12, 14, 16, 18, 20)
     )
     return (
-        '  <section id="material-calc" class="section" aria-labelledby="material-calc-heading">\n'
+        '  <section id="material-calc" class="section section--flush-top" aria-labelledby="material-calc-heading">\n'
         '    <style>\n'
+        '      #material-calc .material-calc-intro { margin-bottom: var(--s-4); }\n'
         '      #material-calc .material-calc-card {\n'
         '        background: var(--ivory-lift);\n'
         '        border: 1px solid var(--border);\n'
@@ -1108,10 +1109,9 @@ def material_calculator_widget(up, store_html):
         '      #material-calc .material-calc-status:empty { display: none; }\n'
         '    </style>\n'
         '    <div class="shell">\n'
-        '      <div class="section-head">\n'
-        '        <p class="eyebrow">On this page</p>\n'
-        '        <h2 id="material-calc-heading">Estimate material volume here</h2>\n'
-        '        <p class="lead">Use the same measurements, densities, and trip math as the Findry app. The default is Gravel, Imperial units, and a 10 yd³ truck. Trips are based on volume only, and this calculator does not add a waste or compaction allowance.</p>\n'
+        '      <div class="section-head material-calc-intro">\n'
+        '        <h1 id="material-calc-heading">Construction Material Estimator for Gravel, Sand, Topsoil, and More</h1>\n'
+        '        <p class="lead">Estimate volume, weight, and truck trips from your measurements. Free, no signup required.</p>\n'
         '      </div>\n'
         '      <noscript>\n'
         '        <p class="note">This on-page calculator needs JavaScript. The formula and examples below still work, and you can get the same tool in the Findry app.</p>\n'
@@ -1305,12 +1305,14 @@ def build_findry_material_calculator():
     <a class="backlink" href="/apps/findry/">Back to Findry</a>
   </div>
 
+  {widget}
+
   <section class="app-hero shell">
     <div class="app-hero-grid">
       <div class="rise">
         {icon_markup(a, up=up, large=True)}
         <p class="eyebrow">Findry field tools</p>
-        <h1>Material Calculator for Gravel, Sand, Topsoil, and More</h1>
+        <h2>About the Findry Material Calculator</h2>
         <p class="tagline">Estimate material quantities from jobsite measurements.</p>
         <p class="lead">Findry’s Material Calculator helps contractors and field crews estimate
           material volume, weight, and volume-based truck trips from jobsite measurements. Enter
@@ -1323,17 +1325,12 @@ def build_findry_material_calculator():
           not add a waste or compaction allowance. The Material Calculator is part of the Findry
           app for iPhone and Android, and it is free for all users. You can also run the same
           estimate in the calculator on this page.</p>
-        <div class="btn-row btn-row--stores">
-          {store_buttons(a)}
-        </div>
       </div>
       <div class="rise rise-2">
         {gallery}
       </div>
     </div>
   </section>
-
-  {widget}
 
   <section class="section section--tinted" aria-labelledby="material-features">
     <div class="shell">
@@ -2587,12 +2584,11 @@ def trench_backfill_calculator_widget(up, store_html):
             + dim_field('pipe', 'Pipe diameter (optional)', 'in', 'e.g. 6',
                         'Leave blank for no pipe. The pipe volume is subtracted from the trench.'))
 
-    return f'''  <section id="trench-calc" class="section" aria-labelledby="trench-calc-heading">
+    return f'''  <section id="trench-calc" class="section section--flush-top" aria-labelledby="trench-calc-heading">
 {css}    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow">On this page</p>
-        <h2 id="trench-calc-heading">Estimate trench backfill here</h2>
-        <p class="lead">Enter the trench size, an optional pipe diameter, a material, and your truck capacity. The default is Gravel, Imperial units, and a 10 yd³ truck. Material weights are the same ones the Findry Material Calculator uses. Trips are based on volume only, and this calculator does not add a waste, swell, or compaction allowance.</p>
+      <div class="section-head material-calc-intro">
+        <h1 id="trench-calc-heading">Trench Backfill Calculator</h1>
+        <p class="lead">Estimate backfill, weight, and truck trips for your trench. Free, no signup required.</p>
       </div>
       <noscript>
         <p class="note">This on-page calculator needs JavaScript. The formula and example below still work by hand.</p>
@@ -2769,12 +2765,14 @@ def build_findry_trench_backfill_calculator():
     <a class="backlink" href="/apps/findry/">Back to Findry</a>
   </div>
 
+  {widget}
+
   <section class="app-hero shell">
     <div class="app-hero-grid app-hero-grid--single">
       <div class="rise">
         {icon_markup(a, up=up, large=True)}
         <p class="eyebrow">Free Findry calculator</p>
-        <h1>Trench Backfill Calculator</h1>
+        <h2>About the Findry Trench Backfill Calculator</h2>
         <p class="tagline">Estimate backfill, tons, and truck trips for a trench.</p>
         <p class="lead">Use this free trench backfill calculator to estimate how much gravel,
           sand, fill dirt, or other material you need to backfill a utility trench. Enter the
@@ -2786,8 +2784,6 @@ def build_findry_trench_backfill_calculator():
       </div>
     </div>
   </section>
-
-  {widget}
 
   <section class="section section--tinted" aria-labelledby="trench-formula">
     <div class="shell">
