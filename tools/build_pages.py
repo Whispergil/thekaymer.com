@@ -66,6 +66,7 @@ APPS = [
         'platform': 'iPhone (iOS 16.4 or later) and Android (7.0 or later)',
         'store_name': 'Apple App Store and Google Play',
         'store_url': 'https://apps.apple.com/us/app/findry/id6773192473',
+        'store_campaign_url': 'https://apps.apple.com/app/apple-store/id6773192473?pt=128919814&ct=kaymer-website&mt=8',
         'play_url': 'https://play.google.com/store/apps/details?id=com.whisper92.findry',
         'operating_system': 'iOS 16.4 or later; Android 7.0 or later',
         'price': 'Free, with an optional Findry Pro subscription',
@@ -394,7 +395,8 @@ def store_buttons(app, small=False):
     if app['status'] != 'available':
         return ''
     size = ' btn--sm' if small else ''
-    buttons = [f'<a class="btn btn--appstore{size}" href="{app["store_url"]}">'
+    store_url = html.escape(app.get('store_campaign_url', app['store_url']), quote=True)
+    buttons = [f'<a class="btn btn--appstore{size}" href="{store_url}">'
                f'{APPSTORE_SVG}<span>Download on the App Store</span></a>']
     if app.get('play_url'):
         buttons.append(f'<a class="btn btn--playstore{size}" href="{app["play_url"]}">'
@@ -594,7 +596,7 @@ def build_apps():
         meta = f'\n          <p class="card-meta">{e(a["platform"])}</p>' if a.get('platform') else ''
         store = ''
         if a['status'] == 'available':
-            store += '\n            <a class="btn btn--quiet" href="' + a['store_url'] + '">App Store</a>'
+            store += '\n            <a class="btn btn--quiet" href="' + html.escape(a.get('store_campaign_url', a['store_url']), quote=True) + '">App Store</a>'
             if a.get('play_url'):
                 store += '\n            <a class="btn btn--quiet" href="' + a['play_url'] + '">Google Play</a>'
 
